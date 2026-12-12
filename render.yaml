@@ -8,10 +8,12 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
       - key: APP_ENV
         value: production
       - key: CORS_ORIGINS
-        value: https://your-firebase-site.web.app,https://your-firebase-site.firebaseapp.com
+        value: https://faceguard-ai-cv.web.app,https://faceguard-ai-cv.firebaseapp.com,http://localhost:5173
       - key: MAX_UPLOAD_SIZE_MB
         value: "10"
       - key: MAX_IMAGE_DIMENSION
